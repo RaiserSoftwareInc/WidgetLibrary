@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:widget_library/widget_library.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:widget_library/src/screens/grid_screen.dart';
 import 'package:widget_library/src/theme/theme_controller.dart';
+import 'package:widget_library/widget_library.dart';
 
 List<CatalogEntry> _empty() => const [];
 

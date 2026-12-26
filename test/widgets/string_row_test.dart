@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:widget_library/src/knobs/knob.dart';
 import 'package:widget_library/src/knobs/knob_controller.dart';
 import 'package:widget_library/src/widgets/knob_rows/string_row.dart';

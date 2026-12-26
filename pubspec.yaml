@@ -1,15 +1,17 @@
 name: widget_library
 description: Personal Flutter widget viewer with grid navigation and state switching.
-version: 0.7.3
+version: 0.8.0
 publish_to: none
 
 environment:
   sdk: ">=3.3.0 <4.0.0"
-  flutter: ">=3.22.0"
+  flutter: ">=3.47.0"
 
 dependencies:
+  cupertino_ui: ^1.1.8
   flutter:
     sdk: flutter
+  material_ui: ^1.14.0
 
 dev_dependencies:
   flutter_test:

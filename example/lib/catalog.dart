@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:widget_library/widget_library.dart';
 
 import 'widgets/primary_button.dart';

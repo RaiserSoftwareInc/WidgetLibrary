@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'models/catalog_entry.dart';
 import 'screens/grid_screen.dart';
