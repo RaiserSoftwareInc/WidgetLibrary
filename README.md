@@ -14,6 +14,13 @@ Alternative to Widgetbook with simpler mobile-first navigation: 2-col grid, pers
 - Not a design system. All colors and typography come from the `ThemeData` you pass in.
 - Not Widgetbook. Less powerful, fewer surprises.
 
+## Requirements
+
+- Flutter 3.47 or newer.
+- [`material_ui`](https://pub.dev/packages/material_ui) 1.14 or newer in your app. `CatalogApp` takes `ThemeData` and `ThemeMode` from `material_ui`, not from `package:flutter/material.dart`.
+
+On an older Flutter, set `ref: v0.7.3`. That version uses `package:flutter/material.dart`.
+
 ## Integration
 
 Two patterns. Pick based on whether your app already has platform scaffolding.
@@ -46,7 +53,7 @@ my_app/
 **`tool/catalog/main.dart`:**
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:widget_library/widget_library.dart';
 import 'package:my_app/theme.dart';
 import 'catalog.dart';
@@ -61,7 +68,7 @@ void main() => runApp(CatalogApp(
 **Run the viewer:** `flutter run -t tool/catalog/main.dart`
 **Build prod (unaffected):** `flutter build apk`
 
-Safety: `widget_library` is only imported from `tool/`, never from `lib/`. Tree-shaking strips it and its transitive code from release binaries. `widget_library` has no production deps beyond the Flutter SDK, so lockfile impact is marginal.
+Safety: `widget_library` is only imported from `tool/`, never from `lib/`. Tree-shaking strips it and its transitive code from release binaries. Beyond the Flutter SDK, `widget_library` depends only on `material_ui` and `cupertino_ui`.
 
 ### Pattern B: separate tool package
 
@@ -86,12 +93,13 @@ my_app/
 name: my_app_catalog
 publish_to: none
 environment:
-  sdk: ">=3.3.0 <4.0.0"
-  flutter: ">=3.22.0"
+  sdk: ">=3.13.0 <4.0.0"
+  flutter: ">=3.47.0"
 
 dependencies:
   flutter:
     sdk: flutter
+  material_ui: ^1.14.0
   my_app:
     path: ../..
   widget_library:
@@ -125,7 +133,7 @@ Each entry is one of two flavors: **legacy** (fixed named states) or **live** (t
 
 ```dart
 // tool/catalog/catalog.dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:widget_library/widget_library.dart';
 import 'package:my_app/widgets/primary_button.dart';
 import 'package:my_app/widgets/user_card.dart';
@@ -279,7 +287,7 @@ runApp(CatalogApp(entriesBuilder: buildCatalog));   // not buildCatalog()
 
 ## Theming
 
-`CatalogApp` takes optional `lightTheme` and `darkTheme` `ThemeData`. Pass your real app themes:
+`CatalogApp` takes optional `lightTheme` and `darkTheme` `ThemeData` from `material_ui`. Pass your real app themes:
 
 ```dart
 CatalogApp(
@@ -292,6 +300,16 @@ CatalogApp(
 Shell surfaces read `Theme.of(context).colorScheme.*` (surface, surfaceContainerLow, outlineVariant, onSurfaceVariant, etc.) and `textTheme.*`. Component themes (`appBarTheme`, `filterChipTheme`, `segmentedButtonTheme`, `cardTheme`) are respected.
 
 If you omit themes, defaults are `ThemeData.light(useMaterial3: true)` and `ThemeData.dark(useMaterial3: true)`.
+
+### Widgets that still use `package:flutter/material.dart`
+
+These widgets do not see the catalog's theme. They fall back to Flutter's default colors. To give them the catalog's theme, wrap them in `MaterialUiCompatibilityBridge` from `material_ui`:
+
+```dart
+states: {
+  'default': (_) => const MaterialUiCompatibilityBridge(child: OldCard()),
+},
+```
 
 ### Initial mode
 
@@ -326,28 +344,32 @@ The in-app toggle always flips between light and dark regardless of `initialThem
 
 The shell is keyed for use with [Marionette MCP](https://marionette.leancode.co/) so an AI agent can drive the viewer: search, filter, open entries, switch states, toggle theme, read specs, take screenshots.
 
-> **Required:** the keys alone are inert. An agent can only attach and drive the viewer if the app initializes the Marionette binding — call `MarionetteBinding.ensureInitialized()` before `runApp` (debug-only, see below). Without it, the `wl.*` keys exist in the tree but no agent can reach them.
+> **Required:** the keys alone are inert. An agent can only attach and drive the viewer if the app initializes the Marionette binding — call `MarionetteBinding.ensureInitialized()` before `runApp` (debug-only, see below). Without it, the `wl.*` keys exist in the tree but no agent can reach them. Pass `withMaterialUi()` from `marionette_material` too. Without it, Marionette does not recognize the shell's `material_ui` buttons, text fields, and sliders as controls.
 
 **Consumer setup** (Pattern A shown; same idea for Pattern B):
 
 ```yaml
 # my_app/pubspec.yaml
 dev_dependencies:
-  marionette_flutter: ^0.5.0
-  marionette_mcp: ^0.5.0
+  marionette_flutter: ^1.1.0
+  marionette_material: ^1.1.0
+  marionette_mcp: ^1.1.0
 ```
 
 ```dart
 // tool/catalog/main.dart
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:marionette_flutter/marionette_flutter.dart';
+import 'package:marionette_material/marionette_material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:widget_library/widget_library.dart';
 import 'catalog.dart';
 
 void main() {
   if (kDebugMode) {
-    MarionetteBinding.ensureInitialized();
+    MarionetteBinding.ensureInitialized(
+      const MarionetteConfiguration().withMaterialUi(),
+    );
   } else {
     WidgetsFlutterBinding.ensureInitialized();
   }
