@@ -1,3 +1,4 @@
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:widget_library/src/screens/detail_screen.dart';
@@ -8,6 +9,20 @@ CatalogEntry _entry(String name, {String? category}) => CatalogEntry(
       category: category,
       states: {'default': (_) => Text('preview:$name')},
     );
+
+CatalogEntry _button({ButtonStyle? style}) => CatalogEntry(
+      name: 'Button',
+      states: {
+        'default': (_) => FilledButton(
+              style: style,
+              onPressed: () {},
+              child: const Text('Tap me'),
+            ),
+      },
+    );
+
+Color? _paintedColor(WidgetTester tester, String text) =>
+    tester.renderObject<RenderParagraph>(find.text(text)).text.style?.color;
 
 void main() {
   testWidgets('shows empty state with sample code when entries list is empty',
@@ -180,5 +195,81 @@ void main() {
           .data,
       '1 result',
     );
+  });
+
+  testWidgets('theme toggle repaints a button label in a tile', (tester) async {
+    await tester.pumpWidget(CatalogApp(entriesBuilder: () => [_button()]));
+    final light = ThemeData.light(useMaterial3: true).colorScheme;
+    final dark = ThemeData.dark(useMaterial3: true).colorScheme;
+    expect(_paintedColor(tester, 'Tap me'), light.onPrimary);
+
+    await tester.tap(find.byKey(const ValueKey('wl.app_bar.theme_toggle')));
+    await tester.pumpAndSettle();
+
+    expect(_paintedColor(tester, 'Tap me'), dark.onPrimary);
+  });
+
+  testWidgets('hot reload repaints an edited button label in a tile',
+      (tester) async {
+    const before = Color(0xFF112233);
+    const after = Color(0xFF445566);
+    var color = before;
+    await tester.pumpWidget(
+      CatalogApp(
+        entriesBuilder: () => [
+          _button(style: FilledButton.styleFrom(foregroundColor: color)),
+        ],
+      ),
+    );
+    expect(_paintedColor(tester, 'Tap me'), before);
+
+    color = after;
+    tester.binding.buildOwner!.reassemble(tester.binding.rootElement!);
+    await tester.pumpAndSettle();
+
+    expect(_paintedColor(tester, 'Tap me'), after);
+  });
+
+  testWidgets('theme toggle builds a tile preview once', (tester) async {
+    var builds = 0;
+    await tester.pumpWidget(
+      CatalogApp(
+        entriesBuilder: () => [
+          CatalogEntry(
+            name: 'Counter',
+            states: {
+              'default': (_) {
+                builds++;
+                return const Text('preview');
+              },
+            },
+          ),
+        ],
+      ),
+    );
+    builds = 0;
+
+    await tester.tap(find.byKey(const ValueKey('wl.app_bar.theme_toggle')));
+    await tester.pumpAndSettle(const Duration(milliseconds: 16));
+
+    expect(builds, 1);
+  });
+
+  testWidgets('a repeating animation stays frozen in a tile', (tester) async {
+    await tester.pumpWidget(
+      CatalogApp(
+        entriesBuilder: () => [
+          CatalogEntry(
+            name: 'Spinner',
+            states: {'default': (_) => const CircularProgressIndicator()},
+          ),
+        ],
+      ),
+    );
+    await tester.tap(find.byKey(const ValueKey('wl.app_bar.theme_toggle')));
+    // Times out if the spinner in the tile keeps requesting frames.
+    await tester.pumpAndSettle();
+
+    expect(tester.binding.hasScheduledFrame, isFalse);
   });
 }

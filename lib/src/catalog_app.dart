@@ -96,6 +96,8 @@ class _CatalogAppState extends State<CatalogApp> {
             theme: widget.lightTheme ?? ThemeData.light(useMaterial3: true),
             darkTheme: widget.darkTheme ?? ThemeData.dark(useMaterial3: true),
             themeMode: mode,
+            // An animated change remounts every grid thumbnail on each frame.
+            themeAnimationStyle: AnimationStyle.noAnimation,
             home: GridScreen(
               entriesBuilder: _builder,
               title: widget.title,

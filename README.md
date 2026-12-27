@@ -334,7 +334,7 @@ The in-app toggle always flips between light and dark regardless of `initialThem
 - **Grid** — 2-col tiles. Preview on `surfaceContainerLow`, name + state-count badge on separator footer.
 - **Search** — persistent bar under AppBar. Case-insensitive substring match on `name`.
 - **Category filter** — chip strip, only shown when any entry defines a category.
-- **Theme toggle** — AppBar action, flips light/dark in-memory (no persistence).
+- **Theme toggle** — AppBar action, flips light/dark in-memory (no persistence). The switch is immediate, with no fade.
 - **Detail** — legacy entries: `SegmentedButton` for ≤4 states, scrolling chip strip for >4. Live entries: inline split — preview on top (flex 3), knob panel below (flex 2) — with per-knob Reset and a global Reset-all action.
 - **Error handling** — `ErrorBoundary` wraps each state preview. A throwing builder renders inline error text + stack trace instead of crashing the viewer.
 - **Empty state** — copy-paste `CatalogEntry(...)` sample snippet.
