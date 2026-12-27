@@ -2,6 +2,19 @@
 
 All notable changes documented here. Format loosely follows Keep a Changelog.
 
+## 0.8.1 — 2026-12-26
+
+### Fixed
+- **Grid thumbnails show the current colors.** After a theme toggle or a hot
+  reload, a tile kept some old colors: a button label stayed white on light
+  purple, and a chip kept its old outline. Tiles freeze animations, and these
+  colors waited for an animation that never ran. A tile now remounts its
+  preview when the theme or the entry changes.
+
+### Changed
+- A theme toggle switches at once, without the 200 ms fade. Each visible tile
+  builds its preview once per toggle, not once per animation frame.
+
 ## 0.8.0 — 2026-12-26
 
 ### Breaking

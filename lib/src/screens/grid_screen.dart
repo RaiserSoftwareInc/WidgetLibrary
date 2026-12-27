@@ -314,8 +314,9 @@ class _Tile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    final text = Theme.of(context).textTheme;
+    final theme = Theme.of(context);
+    final cs = theme.colorScheme;
+    final text = theme.textTheme;
     final previewBuilder = entry.states.values.first;
     final preview = entry.thumbnail ??
         FittedBox(
@@ -356,9 +357,11 @@ class _Tile extends StatelessWidget {
                 padding: const EdgeInsets.all(12),
                 // RepaintBoundary isolates each tile's paint. TickerMode
                 // freezes animations in thumbnails so many visible tiles do
-                // not rebuild every frame.
+                // not rebuild every frame. A frozen thumbnail cannot animate
+                // to a new color, so the key remounts it with the new one.
                 child: RepaintBoundary(
                   child: TickerMode(
+                    key: ValueKey((entry, theme)),
                     enabled: false,
                     child: IgnorePointer(child: Center(child: preview)),
                   ),
