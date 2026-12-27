@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../knobs/knob.dart';
 import '../knobs/knob_controller.dart';

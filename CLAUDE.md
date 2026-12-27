@@ -48,7 +48,9 @@ It is not a design system.
 ## Rules for code
 
 - Keep the package small. The README says it is approximately 500 lines of code. Keep that true.
-- Do not add dependencies to `pubspec.yaml`. The package depends only on `flutter`.
+- Do not add dependencies to `pubspec.yaml`. The package depends only on `flutter`, `material_ui`, and `cupertino_ui`.
+- Import `package:material_ui/material_ui.dart`. Do not import `package:flutter/material.dart` or `package:flutter/cupertino.dart`.
+- Use Flutter 3.47 or newer for all commands. An older Flutter cannot resolve the package.
 - Do not add desktop or web support. The package is for Android and iOS only.
 - Do not add these features: device frames, code generation, persistence, URL-shareable knobs, golden tests, a pub.dev release. The README lists them as out of scope.
 - Obey `analysis_options.yaml`. Use `const` constructors. Use trailing commas. Do not use `print`.

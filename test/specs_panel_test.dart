@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:widget_library/widget_library.dart';
 
 Future<void> _openDetailAndSpecs(WidgetTester tester, CatalogEntry entry) async {

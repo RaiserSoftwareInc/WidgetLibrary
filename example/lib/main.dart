@@ -1,14 +1,18 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 // ignore: depend_on_referenced_packages
 import 'package:marionette_flutter/marionette_flutter.dart';
+// ignore: depend_on_referenced_packages
+import 'package:marionette_material/marionette_material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:widget_library/widget_library.dart';
 
 import 'catalog.dart';
 
 void main() {
   if (kDebugMode) {
-    MarionetteBinding.ensureInitialized();
+    MarionetteBinding.ensureInitialized(
+      const MarionetteConfiguration().withMaterialUi(),
+    );
   } else {
     WidgetsFlutterBinding.ensureInitialized();
   }

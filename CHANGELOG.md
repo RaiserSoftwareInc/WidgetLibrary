@@ -2,6 +2,28 @@
 
 All notable changes documented here. Format loosely follows Keep a Changelog.
 
+## 0.8.0 — 2026-12-26
+
+### Breaking
+- **The catalog's theme types changed.** `CatalogApp` now takes `ThemeData` and
+  `ThemeMode` from `package:material_ui/material_ui.dart`. The types from
+  `package:flutter/material.dart` no longer compile here. Add `material_ui` to
+  your app and change the import in your catalog files.
+- **Flutter 3.47 is the minimum.** On an older Flutter, stay on `v0.7.3`.
+
+### Changed
+- The package depends on `material_ui` 1.14 and `cupertino_ui` 1.1.
+- A previewed widget that still uses `package:flutter/material.dart` does not
+  see the catalog's theme. Wrap it in `MaterialUiCompatibilityBridge` from
+  `material_ui`. See "Theming" in the README.
+- The Specs sheet dims the screen behind it by 32%, not 54%. This is the new
+  default in `material_ui`.
+- Marionette users need `marionette_flutter` 1.x with `marionette_material`,
+  and must pass `withMaterialUi()` to the binding. Marionette 0.5 does not
+  recognize `material_ui` controls.
+- The example app builds with Gradle 9.5.0, Android Gradle Plugin 9.3.1, and
+  Kotlin 2.4.20. Flutter 3.50 rejects the old Gradle 8.14.
+
 ## 0.7.3 — 2026-10-03
 
 ### Changed

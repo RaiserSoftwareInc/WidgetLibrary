@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ThemeController extends ValueNotifier<ThemeMode> {
   ThemeController({ThemeMode initial = ThemeMode.light}) : super(initial);
